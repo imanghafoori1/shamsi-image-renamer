@@ -6,18 +6,18 @@ import (
 	"strings"
 )
 
-// Predicate reports whether target occurs at the chosen end of s.
-type Predicate func(s, target string) bool
+// predicate reports whether target occurs at the chosen end of s.
+type predicate func(s, target string) bool
 
-// Remover removes target from the chosen end of s and returns the result.
-type Remover func(s, target string) string
+// remover removes target from the chosen end of s and returns the result.
+type remover func(s, target string) string
 
 // stripRepeatedly removes matching strings from one end of stem, repeating
 // until nothing changes. match reports whether a candidate occurs at the
 // chosen end; trim removes it. When breakOnMatch is true, the inner loop
 // restarts from the first candidate after a successful strip, which gives
 // longest-first ordering its intended effect.
-func stripRepeatedly(stem string, candidates []string, match Predicate, trim Remover) string {
+func stripRepeatedly(stem string, candidates []string, match predicate, trim remover) string {
 	for {
 		changed := false
 		for _, c := range candidates {

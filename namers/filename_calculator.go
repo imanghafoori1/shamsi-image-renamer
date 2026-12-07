@@ -55,7 +55,7 @@ func buildSuffixStripSet(jala Jalali) []string {
 	return out
 }
 
-func RemoveFileDecorations(file FilePath, stripPrefixes, stripSuffixes bool, report *Report) {
+func removeFileDecorations(file FilePath, stripPrefixes, stripSuffixes bool, report *Report) {
 	var times Jalali
 	var model string
 	var err error

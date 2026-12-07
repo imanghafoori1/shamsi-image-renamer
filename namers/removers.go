@@ -19,7 +19,7 @@ func RemoveDateSuffixes(dirs Folders) (*Report, error) {
 func removeDecorations(dirs Folders, stripPrefixes, stripSuffixes bool) (*Report, error) {
 	report := &Report{}
 	onFile := func(path FilePath) {
-		RemoveFileDecorations(path, stripPrefixes, stripSuffixes, report)
+		removeFileDecorations(path, stripPrefixes, stripSuffixes, report)
 	}
 	var done int
 	if err := WalkDir(dirs, report, nil, 0, &done, onFile); err != nil {
