@@ -48,8 +48,9 @@ func buildPrefixStripSet(rawModel string) []string {
 // buildSuffixStripSet returns every suffix spelling a previous run could
 // have appended for this file's date, across all supported formats.
 func buildSuffixStripSet(jala Jalali) []string {
-	out := make([]string, 0, len(DateFormats))
-	for _, f := range DateFormats {
+	dateFormats := GetDateFormats()
+	out := make([]string, 0, len(dateFormats))
+	for _, f := range dateFormats {
 		out = append(out, f.Suffix(jala))
 	}
 	return out

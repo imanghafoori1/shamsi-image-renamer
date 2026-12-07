@@ -9,7 +9,7 @@ import (
 
 type renamerFunc func(Options, ProgressFunc) WorkFunc
 
-func RunUI(renamer renamerFunc, removeModelPrefixes, removeDateSuffixes removeFunc) {
+func runUI(renamer renamerFunc, removeModelPrefixes, removeDateSuffixes removeFunc) {
 	s := &uiState{}
 
 	var err error

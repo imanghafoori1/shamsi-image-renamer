@@ -8,14 +8,14 @@ import (
 	. "github.com/lxn/walk/declarative"
 )
 
-// DateFormat describes one selectable suffix style.
-type DateFormat struct {
+// dateFormat describes one selectable suffix style.
+type dateFormat struct {
 	Label  string
 	Suffix func(jd Jalali) string
 }
 
 // Formats offered in the GUI. Index 0 is the default.
-var DateFormats = []DateFormat{
+var dateFormats = []dateFormat{
 	{
 		Label: "1398-11-28  (year-month-day)",
 		Suffix: func(dj Jalali) string {
@@ -55,8 +55,8 @@ var DateFormats = []DateFormat{
 }
 
 func (s *uiState) dateFormatComboBox() ComboBox {
-	formatLabels := make([]string, len(DateFormats))
-	for i, f := range DateFormats {
+	formatLabels := make([]string, len(dateFormats))
+	for i, f := range dateFormats {
 		formatLabels[i] = f.Label
 	}
 

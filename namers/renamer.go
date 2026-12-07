@@ -9,7 +9,7 @@ import (
 	. "renamer/ui"
 )
 
-func Renamer(ops Options, Pr ProgressFunc) (work WorkFunc) {
+func renamer(ops Options, Pr ProgressFunc) (work WorkFunc) {
 	return func() (*Report, error) {
 		return processDir(ops, Pr)
 	}

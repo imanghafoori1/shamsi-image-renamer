@@ -9,14 +9,14 @@ import (
 	"sync"
 )
 
-func EnsureExifTool() (string, error) {
+func ensureExifTool() (string, error) {
 	exiftoolOnce.Do(func() {
 		exiftoolPath, exiftoolErr = extractExifTool()
 	})
 	return exiftoolPath, exiftoolErr
 }
 
-func CleanupExifTool() {
+func cleanupExifTool() {
 	if exiftoolPath != "" {
 		os.RemoveAll(filepath.Dir(exiftoolPath))
 		exiftoolPath = ""

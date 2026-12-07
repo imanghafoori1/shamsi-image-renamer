@@ -7,13 +7,6 @@ import (
 	. "github.com/lxn/walk/declarative"
 )
 
-type Options struct {
-	Folders      Folders
-	PrependModel bool
-	AddTags      bool
-	Format       DateFormat
-}
-
 // returns the option checkboxes and the date-format dropdown.
 func (s *uiState) buildOptionsRow(renamer renamerFunc) Widget {
 	message := func(report *Report) string {
@@ -100,7 +93,7 @@ func (s *uiState) buildActionsRow(removeModelPrefixes, removeDateSuffixes remove
 
 func (s *uiState) readFormState() Options {
 	idx := s.FormatCombo.CurrentIndex()
-	if idx < 0 || idx >= len(DateFormats) {
+	if idx < 0 || idx >= len(dateFormats) {
 		idx = 0
 	}
 
@@ -111,6 +104,6 @@ func (s *uiState) readFormState() Options {
 		},
 		PrependModel: s.prependModelCheck.Checked(),
 		AddTags:      s.addTagsCheck.Checked(),
-		Format:       DateFormats[idx],
+		Format:       dateFormats[idx],
 	}
 }

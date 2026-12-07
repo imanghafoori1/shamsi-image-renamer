@@ -25,7 +25,7 @@ type exiftoolOutput struct {
 }
 
 // returns (captureTime, Make, Model).
-func ReadExifToolMeta(file FilePath) (Jalali, string, string, error) {
+func readExifToolMeta(file FilePath) (Jalali, string, string, error) {
 	exifError := func(errNoEXIFs error) (Jalali, string, string, error) {
 		return Jalali{}, "", "", errNoEXIFs
 	}

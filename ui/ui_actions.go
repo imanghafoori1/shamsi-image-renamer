@@ -3,11 +3,6 @@ package ui
 import . "renamer/report"
 import . "renamer/dirWalker"
 
-// WorkFunc is the long-running operation both runRename and runRemove
-// hand to runInBackground. It's called on the worker goroutine and must
-// not touch the GUI.
-type WorkFunc func() (*Report, error)
-
 // runInBackground handles the shared lifecycle: guard against re-entry,
 // flip the running flag, start the worker, and marshal the result back
 // onto the GUI thread.

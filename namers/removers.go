@@ -6,14 +6,6 @@ import (
 	. "renamer/report"
 )
 
-func RemoveModelPrefixes(dirs Folders) (*Report, error) {
-	return removeDecorations(dirs, true, false)
-}
-
-func RemoveDateSuffixes(dirs Folders) (*Report, error) {
-	return removeDecorations(dirs, false, true)
-}
-
 // removeDecorations runs the walk once, invoking removeFileDecorations on
 // every supported file with the given strip flags.
 func removeDecorations(dirs Folders, stripPrefixes, stripSuffixes bool) (*Report, error) {
